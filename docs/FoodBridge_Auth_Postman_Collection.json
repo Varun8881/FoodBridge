@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "FoodBridge Authentication API",
+    "_postman_id": "c8a4911e-2895-4eb8-b4b0-94d075bc7b91",
+    "description": "Postman Collection for FoodBridge Phase 3 Authentication Module (Flask + JWT + MySQL 8).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "1. Register Donor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.access_token) {",
+              "        pm.collectionVariables.set('access_token', jsonData.access_token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"donor_sample@foodbridge.org\",\n  \"password\": \"DonorPass2026!\",\n  \"full_name\": \"Chef Rajesh\",\n  \"phone\": \"9876543210\",\n  \"organization_name\": \"Royal Bengal Sweets\",\n  \"org_type\": \"bakery\",\n  \"contact_person\": \"Rajesh Sharma\",\n  \"address\": \"24 MG Road\",\n  \"city\": \"Bengaluru\",\n  \"pincode\": \"560001\",\n  \"fssai_license_no\": \"FSSAI-KA-991200\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/register/donor",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "register", "donor"]
+        }
+      }
+    },
+    {
+      "name": "2. Register NGO",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.access_token) {",
+              "        pm.collectionVariables.set('access_token', jsonData.access_token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ngo_sample@foodbridge.org\",\n  \"password\": \"NgoPass2026!\",\n  \"full_name\": \"Dr. Meera Patel\",\n  \"phone\": \"9876543211\",\n  \"ngo_name\": \"Annam Seva Trust\",\n  \"registration_number\": \"REG-BLR-2024-8899\",\n  \"contact_person\": \"Meera Patel\",\n  \"operational_address\": \"10 Peace Avenue\",\n  \"city\": \"Bengaluru\",\n  \"pincode\": \"560002\",\n  \"beneficiary_capacity\": 350\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/register/ngo",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "register", "ngo"]
+        }
+      }
+    },
+    {
+      "name": "3. User Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    var jsonData = pm.response.json();",
+              "    if (jsonData.access_token) {",
+              "        pm.collectionVariables.set('access_token', jsonData.access_token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"donor_sample@foodbridge.org\",\n  \"password\": \"DonorPass2026!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "4. Get Current User Profile (/me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/me",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "me"]
+        }
+      }
+    },
+    {
+      "name": "5. Authorization Test - Verified Only",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/test/verified-only",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "test", "verified-only"]
+        }
+      }
+    },
+    {
+      "name": "6. Authorization Test - Donor Only",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/test/donor-only",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "test", "donor-only"]
+        }
+      }
+    },
+    {
+      "name": "7. Authorization Test - NGO Only",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/test/ngo-only",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "test", "ngo-only"]
+        }
+      }
+    }
+  ]
+}
